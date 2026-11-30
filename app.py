@@ -5,7 +5,7 @@ def calculate_sum(n: int) -> int:
 
 
 def main():
-    print("Студент: Щитов Артем Юрійович]")
+    print("Студент: Щитов Артем Юрійович")
     try:
         n = int(input("Введіть кількість членів прогресії n: "))
         result = calculate_sum(n)
