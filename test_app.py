@@ -1,17 +1,31 @@
-import pytest
-from app import calculate_sum
+import unittest
+import app
 
 
-def test_sum_basic():
-    assert calculate_sum(1) == 2
-    assert calculate_sum(3) == 12
-    assert calculate_sum(5) == 30
+class TestExamApp(unittest.TestCase):
+
+    def setUp(self):
+        self.app = app
+
+    def test_sum_positive(self):
+        self.assertEqual(self.app.calculate_sum(1), 2)
+        self.assertEqual(self.app.calculate_sum(3), 12)
+        self.assertEqual(self.app.calculate_sum(5), 30)
+
+    def test_sum_boundary_zero(self):
+        self.assertEqual(self.app.calculate_sum(0), 0)
+
+    @unittest.expectedFailure
+    def test_sum_expected_failure(self):
+        self.assertEqual(self.app.calculate_sum(3), 99)
+
+    def test_sum_exceptions(self):
+        with self.assertRaises(ValueError):
+            self.app.calculate_sum(-3)
+
+    def tearDown(self):
+        pass
 
 
-def test_sum_zero():
-    assert calculate_sum(0) == 0
-
-
-def test_sum_negative():
-    with pytest.raises(ValueError):
-        calculate_sum(-3)
+if __name__ == "__main__":
+    unittest.main()
